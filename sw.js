@@ -1,10 +1,26 @@
-const CACHE = 'gita-moments-v2';
+const CACHE = 'gita-moments-v15';
 
 const FILES = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon.svg'
+  './icon.svg',
+  './foundation/theme.css',
+  './birthday.css',
+  './js/birthday.js',
+  './assets/birthday/greatvibes-latin.woff2',
+  './assets/birthday/cormorantgaramond-latin.woff2',
+  './assets/birthday/lotus-garden.svg',
+  './assets/birthday/starlight.svg',
+  './assets/birthday/bansuri-768.webp',
+  './assets/birthday/bansuri-1536.webp',
+  './assets/chakra-mandala.svg',
+  './assets/lotus-divider.svg',
+  './assets/divine-star.svg',
+  './js/qr.js',
+  './js/sanctuary-audio.js',
+  './js/sanctuary-features.js',
+  './js/admin-studio.js'
 ];
 
 // Install the new service worker
@@ -49,6 +65,8 @@ self.addEventListener('fetch', (event) => {
 
   if (url.origin !== self.location.origin) return;
 
+  if (url.pathname.startsWith('/api/') || url.pathname === '/health') return;
+
   const isHTML =
     request.mode === 'navigate' ||
     url.pathname.endsWith('/index.html');
@@ -65,7 +83,8 @@ self.addEventListener('fetch', (event) => {
 
           if (
             response.ok &&
-            !isServiceWorker
+            !isServiceWorker &&
+            !url.search
           ) {
             const cache = await caches.open(CACHE);
             await cache.put(request, response.clone());
@@ -95,7 +114,7 @@ self.addEventListener('fetch', (event) => {
       try {
         const response = await fetch(request);
 
-        if (response.ok) {
+        if (response.ok && !url.search) {
           const cache = await caches.open(CACHE);
           await cache.put(request, response.clone());
         }
