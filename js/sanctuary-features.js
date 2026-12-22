@@ -28,12 +28,19 @@
     let panchangamData = null;
     let activePairingPoll = null;
 
+    // Owner-approved profile defaults (Your Space). Filled in only when a field
+    // is missing or empty — saved user values are never overwritten.
+    const PROFILE_DEFAULTS = { birthday: '2000-12-23', language: 'en', location: null };
+
     function getProfile() {
-      return get('gita-profile', {
-        birthday: '',
-        language: root.__gitaI18n?.getLang() || 'en',
-        location: null
-      });
+      const stored = get('gita-profile', null);
+      if (!stored || typeof stored !== 'object') return { ...PROFILE_DEFAULTS };
+      return {
+        ...PROFILE_DEFAULTS,
+        ...stored,
+        birthday: stored.birthday || PROFILE_DEFAULTS.birthday,
+        language: stored.language || PROFILE_DEFAULTS.language
+      };
     }
 
     function saveProfile(partial) {
@@ -140,7 +147,7 @@
         class: 'field',
         id: 'profileNameInput',
         placeholder: 'Your name (required to save profile)',
-        value: get('gita-name', '')
+        value: get('gita-name', '') || 'Vyshu'
       });
       const bdayInput = el('input', {
         class: 'field',
@@ -155,51 +162,6 @@
         langSelect.append(o);
       });
 
-      const citySelect = el('select', { class: 'field', id: 'profileCitySelect' });
-      const curLoc = profile.location;
-      const noneOpt = el('option', { value: '' }, 'Not set (uses Admin default Tirupati)');
-      citySelect.append(noneOpt);
-      CITY_PRESETS.forEach((c) => {
-        const o = el('option', { value: c.name }, `${c.name}, ${c.country}`);
-        if (curLoc && curLoc.name === c.name) o.selected = true;
-        citySelect.append(o);
-      });
-
-      let chosenLoc = curLoc || null;
-      const gpsStatus = el('p', { class: 'feature-note', id: 'profileGpsStatus' },
-        chosenLoc
-          ? `Selected location: ${chosenLoc.name}, ${chosenLoc.country} (${chosenLoc.tz}) · Used for Telugu Panchangam.`
-          : 'Optional: select a city or grant one-time GPS permission for Telugu Panchangam.'
-      );
-      const gpsBtn = el('button', { class: 'btn ghost', type: 'button', id: 'profileUseGpsBtn', style: 'margin-top:8px' }, 'Use current GPS location (asks permission)');
-      gpsBtn.onclick = () => {
-        if (typeof navigator === 'undefined' || !navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') {
-          gpsStatus.textContent = 'GPS geolocation is unavailable in this browser. Choose a city above.';
-          return;
-        }
-        gpsStatus.textContent = 'Requesting one-time location permission (exact GPS is rounded and never tracked)...';
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            const lat = Math.round(pos.coords.latitude * 10) / 10;
-            const lon = Math.round(pos.coords.longitude * 10) / 10;
-            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata';
-            chosenLoc = { name: `Coarse GPS (${lat}°, ${lon}°)`, country: 'Local', lat, lon, tz, source: 'gps_coarse' };
-            gpsStatus.textContent = `Coarse coordinates set (${lat}°, ${lon}° · ${tz}) for Panchangam only.`;
-          },
-          () => {
-            gpsStatus.textContent = 'Location permission declined. Using city selection or Admin default.';
-          },
-          { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 }
-        );
-      };
-      citySelect.onchange = () => {
-        const found = CITY_PRESETS.find((c) => c.name === citySelect.value);
-        chosenLoc = found ? { ...found, source: 'manual_city' } : null;
-        gpsStatus.textContent = chosenLoc
-          ? `Selected: ${chosenLoc.name}, ${chosenLoc.country} (${chosenLoc.tz})`
-          : 'Using Admin default location (Tirupati) for Panchangam.';
-      };
-
       const errEl = el('div', { class: 'admin-error', id: 'profileSetupError' });
       const act = el('div', { class: 'actions' });
       const saveBtn = el('button', { class: 'btn primary', type: 'button', id: 'profileSaveBtn' }, 'Save on this device');
@@ -213,13 +175,11 @@
         put('gita-name', nm);
         saveProfile({
           birthday: bdayInput.value || '',
-          language: langSelect.value || 'en',
-          location: chosenLoc
+          language: langSelect.value || 'en'
         });
         put('gita-profile-setup-done', true);
         closeAppModal();
         toast('Sanctuary profile saved locally');
-        await refreshPanchangam();
       };
       const laterBtn = el('button', { class: 'btn ghost', type: 'button', id: 'profileDismissBtn' }, 'Continue without saving');
       laterBtn.onclick = () => {
@@ -232,9 +192,6 @@
         el('label', { class: 'field-label', for: 'profileNameInput' }, 'Name (required)'), nameInput,
         el('label', { class: 'field-label', for: 'profileBirthdayInput' }, 'Birthday (optional)'), bdayInput,
         el('label', { class: 'field-label', for: 'profileLangSelect' }, 'Preferred language'), langSelect,
-        el('label', { class: 'field-label', for: 'profileCitySelect' }, 'Location for Telugu Panchangam (optional)'), citySelect,
-        gpsBtn,
-        gpsStatus,
         errEl,
         act
       );
