@@ -1,0 +1,333 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-weight: 500;
+  font-display: swap;
+  src: url("./assets/birthday/cormorantgaramond-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Great Vibes";
+  font-display: swap;
+  src: url("./assets/birthday/greatvibes-latin.woff2") format("woff2");
+}
+
+#birthdayPage {
+  --paper: #fff9ed;
+  --ink: #142744;
+  --sky: #061733;
+  --honey: #f3cd80;
+  --bronze: #875811;
+  --book: "Cormorant Garamond", Georgia, serif;
+  --script: "Great Vibes", "Palatino Linotype", cursive;
+  --bar: 68px;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1rem/1.6 "Segoe UI", system-ui, sans-serif;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+#birthdayPage :is(h1,h2,p,ul) { margin: 0; }
+#birthdayPage :is(h1,h2) { font: 500 clamp(2.25rem, 4.1vw, 3.65rem)/1.1 var(--book); letter-spacing: -.035em; }
+#birthdayPage :is(a,button) { color: inherit; text-decoration: none; touch-action: manipulation; }
+#birthdayPage button { border: 0; background: none; padding: 0; }
+#birthdayPage :focus-visible { outline: 3px solid #139ea3; outline-offset: 5px; }
+#birthdayPage [hidden] { display: none; }
+#birthdayPage svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+#birthdayPage .gift-symbols { position: absolute; width: 0; height: 0; }
+#birthdayPage section { scroll-margin-top: var(--bar); }
+.gift-width { width: min(90%, 1280px); margin-inline: auto; }
+.gift-bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 3;
+  background: var(--sky);
+  color: #fff6e5;
+  border-bottom: 1px solid #eabd6238;
+}
+.gift-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--bar);
+}
+#birthdayPage .gift-brand {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font: 1.85rem/1.1 var(--script);
+  padding-top: .32rem;
+  color: var(--honey);
+}
+#birthdayPage .gift-brand svg { width: 42px; height: 34px; margin-top: -.32rem; }
+#giftMenu { display: grid; width: 46px; height: 46px; place-items: center; margin-right: -8px; }
+#giftMenu svg { width: 25px; height: 25px; color: var(--honey); }
+#giftNav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  padding: 8px 5% 22px;
+  background: var(--sky);
+  border-bottom: 1px solid #eabd6266;
+  box-shadow: 0 12px 18px #06173326;
+  max-height: calc(100dvh - var(--bar));
+  overflow-y: auto;
+}
+#giftMenu[aria-expanded="true"] + #giftNav { display: block; }
+#giftNav a {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  font-size: .96rem;
+  min-height: 48px;
+  gap: .55rem;
+  letter-spacing: .015em;
+}
+#giftNav a:is(:hover,[aria-current]), #giftNav a:last-child { color: var(--honey); }
+#giftNav a:last-child { border: 1px solid #d8ad62ad; border-radius: 100px; margin-top: .5rem; }
+#giftNav a:last-child:hover { background: #edc06e14; }
+
+/* The illustration stays in flow below the greeting on small screens. */
+#home {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 30% 40%, #112e58 0%, #091e40 36%, var(--sky) 74%);
+  color: var(--paper);
+  border-bottom: 2px solid #deb873;
+}
+#home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("./assets/birthday/starlight.svg") repeat;
+  opacity: .52;
+  z-index: -1;
+}
+.gift-welcome { position: relative; }
+.gift-copy { position: relative; z-index: 1; padding-top: clamp(40px, 9vw, 64px); }
+.gift-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .9rem;
+  font-size: clamp(.625rem, 1.1vw, .77rem);
+  letter-spacing: .21em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--honey);
+}
+.gift-ornament::before, .gift-ornament::after {
+  content: "";
+  width: clamp(24px, 6vw, 84px);
+  height: 7px;
+  background:
+    linear-gradient(90deg, transparent, currentColor) left center / calc(100% - 5px) 1px no-repeat,
+    linear-gradient(45deg, transparent 26%, currentColor 27% 73%, transparent 74%) right center / 6px 6px no-repeat;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, calc(100% - 7px) 50%, calc(100% - 3.5px) 0, 100% 50%, calc(100% - 3.5px) 100%, calc(100% - 7px) 50%, calc(100% - 7px) 100%, 0 100%);
+}
+.gift-ornament::after { transform: scaleX(-1); }
+#birthdayPage #birthdayGreeting {
+  font-size: clamp(2.55rem, 11.7vw, 4.55rem);
+  margin-block: .39em .25em;
+  text-wrap: balance;
+}
+#birthdayGreeting span {
+  display: block;
+  font: 400 1.55em/1.27 var(--script);
+  letter-spacing: 0;
+  color: #ffda8a;
+  padding-left: .12em;
+  margin: .15em 0 .05em;
+  text-shadow: 0 2px 18px #d59b3436;
+}
+#birthdayGreeting b {
+  display: inline-block;
+  font: .34em/1 "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+  vertical-align: .4em;
+  margin-left: -.32em;
+  transform: rotate(9deg);
+}
+#birthdayPage .gift-copy p {
+  max-width: 25em;
+  margin: 0 auto;
+  font-size: clamp(1rem, 1.4vw, 1.21rem);
+  line-height: 1.7;
+  text-wrap: balance;
+  color: #f6f1e9;
+}
+#birthdayPage .gift-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .72rem;
+  color: #13213b;
+  border: 1px solid #ffe2a4;
+  background: linear-gradient(106deg,#eabc6c,#ffe1a0 48%,#ebbf72);
+  border-radius: 40px;
+  font-weight: 600;
+  padding: .8rem 1.6rem;
+  min-height: 50px;
+  line-height: 1.4;
+  box-shadow: 0 4px 18px #04102230, inset 0 0 0 2px #ffe4ac52;
+  transition: transform .2s ease, filter .2s ease;
+}
+.gift-copy .gift-button { margin-top: clamp(22px, 2.45vw, 36px); }
+#birthdayPage .gift-button:hover { filter: brightness(1.055); transform: translateY(-2px); }
+#birthdayPage .gift-painting {
+  display: block;
+  width: min(111.111%, 610px);
+  max-width: none;
+  margin: 16px 0 0;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  mask-image: linear-gradient(transparent, black 14% 94%, #0009);
+}
+
+.gift-section { padding: clamp(52px, 5vw, 80px) 6%; }
+#birthdayPage .gift-ornament svg { width: 54px; height: 40px; }
+#note {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #fffdf6, #fdf3df);
+}
+#note::before, #note::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(33vw, 450px);
+  height: 100%;
+  top: 0;
+  left: -9%;
+  background: url("./assets/birthday/lotus-garden.svg") left bottom / contain no-repeat;
+  opacity: .48;
+}
+#note::after { left: auto; right: -9%; transform: scaleX(-1); }
+#note .gift-ornament { color: #b27a28; margin-bottom: 14px; }
+#birthdayPage #birthdayMessage {
+  color: #75553c;
+  font: italic clamp(1.06rem, 1.6vw, 1.36rem)/1.8 Georgia, serif;
+  max-width: 640px;
+  margin: 22px auto;
+  white-space: pre-line;
+}
+#birthdayPage .gift-seal svg { fill: #b66a56; color: #b66a56; width: 1rem; }
+#wisdom, #surprise, .gift-footer { background: var(--sky); color: var(--paper); }
+#wisdom {
+  background: radial-gradient(ellipse at top, #16325b, transparent 74%), var(--sky);
+  border-block: 1px solid #bb8c40;
+}
+#birthdayPage #giftWisdomTitle { margin: 16px auto 28px; }
+#wisdom article { max-width: 720px; margin-inline: auto; }
+#giftReference { color: var(--honey); font-size: .92rem; letter-spacing: .04em; }
+#birthdayPage #giftSanskrit {
+  font: 500 clamp(1.35rem, 2.25vw, 2rem)/1.65 "Nirmala UI", "Kohinoor Devanagari", sans-serif;
+  margin: 14px auto;
+  color: #ffdf99;
+}
+#giftEnglish, #giftTelugu { font: clamp(1.08rem,1.6vw,1.25rem)/1.85 Georgia,"Nirmala UI",serif; text-wrap: balance; }
+#birthdayPage #giftTelugu { margin-block: 10px 20px; }
+#birthdayPage #giftReflection {
+  font-style: italic;
+  color: #e6e8ec;
+  text-wrap: balance;
+  padding-top: 24px;
+  background: url("./assets/lotus-divider.svg") top center/185px auto no-repeat;
+}
+.gift-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 32px; }
+#birthdayPage #giftSave { border: 1px solid #ebc983; background: transparent; color: #ffda8a; }
+#giftSave[aria-pressed="true"] svg { fill: currentColor; }
+#giftStorageNotice:not(:empty) { padding-top: 18px; }
+#birthdayPage #giftEmpty { margin: 16px auto 0; color: #645440; }
+#birthdayPage #giftSaved { padding: 0; list-style: none; max-width: 720px; margin-inline: auto; }
+#giftSaved li { padding: 1rem 0; border-bottom: 1px solid #dccaab; text-align: left; }
+#giftSaved summary { cursor: pointer; padding: .75rem 0; font-weight: 600; }
+#giftSaved p { margin-top: 10px; font-size: 1.1rem; line-height: 1.85; }
+#giftSaved button { color: var(--bronze); text-decoration: underline; min-height: 48px; padding: 8px 0; }
+#surprise { background: url("./assets/birthday/starlight.svg"), radial-gradient(ellipse at center, #16335a, var(--sky)); }
+#surprise .gift-ornament { margin-bottom: 20px; }
+#giftWish { margin-top: 30px; scroll-margin-bottom: 52px; }
+#birthdayPage #giftWish h2 { color: var(--honey); font: 400 clamp(2.75rem, 6vw, 5rem)/1.4 var(--script); letter-spacing: 0; }
+#birthdayPage #giftWish p { margin: 16px auto 0; max-width: 510px; font-size: 1.14rem; text-wrap: balance; }
+.gift-footer { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0 clamp(10px, 2vw, 30px); border-top: 1px solid #ebc98342; padding: 18px 5%; }
+#giftStar { display: flex; }
+#giftStar button { min-height: 44px; }
+.gift-footer a { display: inline-grid; align-items: center; min-height: 44px; font-size: .92rem; }
+.gift-footer a:hover { text-decoration: underline !important; }
+
+@media (min-width: 611px) and (max-width: 760px) {
+  #birthdayPage .gift-painting {
+    mask-image: linear-gradient(to right, transparent, black 10% 94%, transparent), linear-gradient(transparent, black 12% 96%, #000b);
+    mask-composite: intersect;
+  }
+}
+@media (min-width: 761px) {
+  .gift-welcome { min-height: clamp(490px, 43.2vw, 660px); display: flex; align-items: center; }
+  .gift-copy { width: 48%; padding-block: 58px 64px; }
+  #birthdayPage #birthdayGreeting { font-size: clamp(2.83rem, 5.55vw, 5.2rem); }
+  #birthdayPage .gift-copy p { width: 91%; }
+  #birthdayPage .gift-painting {
+    position: absolute;
+    inset: 50% auto auto 45%;
+    width: min(57vw, 840px);
+    transform: translateY(-50%);
+    margin: 0;
+    mask-image: linear-gradient(to right, transparent, black 14% 94%, transparent), linear-gradient(transparent, black 9% 94%, transparent);
+    mask-composite: intersect;
+  }
+  #note::before { left: -3%; }
+  #note::after { right: -3%; }
+  #birthdayPage #birthdayMessage { width: 55%; }
+}
+@media (min-width: 930px) {
+  #birthdayPage { --bar: 82px; }
+  #giftMenu { display: none; }
+  #giftNav, #giftMenu[aria-expanded="true"] + #giftNav {
+    display: flex;
+    gap: clamp(26px, 3.1vw, 52px);
+    position: static;
+    align-items: center;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    max-height: none;
+  }
+  #giftNav a:last-child { min-height: 44px; margin-top: 0; padding: 0 1.35rem; }
+  #giftNav a:not(:last-child)[aria-current]::after {
+    content: "";
+    position: absolute;
+    height: 1px;
+    inset: auto 0 2px;
+    background: currentColor;
+  }
+  #birthdayPage .gift-brand { font-size: 2.1rem; gap: .8rem; }
+  #birthdayPage .gift-brand svg { width: 51px; height: 42px; }
+}
+@media (max-width: 760px) {
+  #note::before, #note::after { opacity: .25; }
+  #giftSaved summary { line-height: 1.65; }
+}
+@media (max-width: 480px) {
+  .gift-actions { flex-direction: column; align-items: center; }
+  .gift-actions .gift-button { width: min(100%, 245px); }
+  .gift-footer { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #birthdayPage .gift-button { transition: none; }
+  #birthdayPage .gift-button:hover { transform: none; }
+}
