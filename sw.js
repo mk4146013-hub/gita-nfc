@@ -1,4 +1,4 @@
-const CACHE = 'gita-moments-v15';
+const CACHE = 'gita-moments-v16';
 
 const FILES = [
   './',
