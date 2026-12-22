@@ -1,8 +1,6 @@
 // Sanctuary Core Features:
 // - First-Time Visitor Onboarding (Language -> Welcome -> 7-Scene Journey -> Climax -> Dashboard -> Profile Setup)
 // - Replay Divine Journey (preserves all XP, missions, streaks, and saved wisdom)
-// - Chandra Darshan (Telugu Panchangam lunar corner indicator + full details modal + location picker)
-// - Birthday Wishes (Separate Desktop QR Pairing + Authenticated NFC Phone Scanner + Secret Code Verification)
 // - Verified 43-Slot Artwork Hydration & Neutral Blueprint Placeholders
 (function (root) {
   'use strict';
@@ -135,7 +133,7 @@
       const box = el('div', { id: 'profileSetupView' });
       box.append(
         el('h2', {}, isFirstTime ? (copy.profileSetupTitle || 'Personalize Your Sanctuary') : 'Your space'),
-        el('p', {}, copy.profileSetupPrivacy || 'Saved locally in this browser. Your Personal Note and Birthday Wishes remain verified separately by the server.')
+        el('p', {}, copy.profileSetupPrivacy || 'Saved locally in this browser.')
       );
 
       const nameInput = el('input', {
@@ -621,18 +619,6 @@
         history.replaceState({}, '', location.pathname + (qs ? '?' + qs : '') + (hash ? '#' + hash : ''));
       }
 
-      if ($('chandraDarshanBtn')) $('chandraDarshanBtn').onclick = openChandraDarshanModal;
-      if ($('birthdayWishesBtn')) $('birthdayWishesBtn').onclick = openBirthdayDesktopModal;
-      if ($('birthdayPhoneScanBtn')) $('birthdayPhoneScanBtn').onclick = () => openPhoneQrScannerModal('');
-      if ($('audioToggleBtn')) {
-        $('audioToggleBtn').onclick = async () => {
-          const audio = root.__gitaAudio;
-          if (!audio) return;
-          if (!audio.getState().playing) await audio.startFromUserGesture();
-          else audio.toggleMute();
-        };
-      }
-      if ($('audioSettingsBtn')) $('audioSettingsBtn').onclick = openAudioSettingsModal;
       if ($('profileBtn')) $('profileBtn').onclick = () => openProfileModal({ isFirstTime: false });
 
       if (root.__gitaAudio) {
@@ -641,11 +627,6 @@
       }
 
       syncSanctuaryManifest();
-      refreshPanchangam();
-
-      if (pairParam) {
-        openPhoneQrScannerModal(pairParam);
-      }
     }
 
     return {
