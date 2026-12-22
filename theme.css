@@ -1,0 +1,23 @@
+:root {
+  --sanctuary-night: #050b1c;
+  --sanctuary-panel: #0a1736;
+  --sanctuary-gold: #e6bc62;
+  --sanctuary-light: #f6e2b1;
+  --sanctuary-ink: #f7f3e9;
+  --sanctuary-line: 1px solid rgb(230 188 98 / 45%);
+  --sanctuary-radius: 12px;
+}
+.admin-tabs button:focus-visible {
+  outline: 3px solid var(--sanctuary-gold);
+  outline-offset: 2px;
+}
+.admin-tabs button {
+  min-height:44px;
+  border-radius:var(--sanctuary-radius);
+  color:var(--sanctuary-ink);
+  background:var(--sanctuary-panel);
+}
+.admin-tabs button.active {
+  color:var(--sanctuary-night);
+  background:var(--sanctuary-gold);
+}
