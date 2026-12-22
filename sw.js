@@ -1,4 +1,4 @@
-const CACHE = 'gita-moments-v16';
+const CACHE = 'gita-moments-v17';
 
 const FILES = [
   './',
@@ -20,7 +20,27 @@ const FILES = [
   './js/qr.js',
   './js/sanctuary-audio.js',
   './js/sanctuary-features.js',
-  './js/admin-studio.js'
+  './js/admin-studio.js',
+  './data/chapters.json',
+  './data/ATTRIBUTION.md',
+  './data/shlokas/ch01.json',
+  './data/shlokas/ch02.json',
+  './data/shlokas/ch03.json',
+  './data/shlokas/ch04.json',
+  './data/shlokas/ch05.json',
+  './data/shlokas/ch06.json',
+  './data/shlokas/ch07.json',
+  './data/shlokas/ch08.json',
+  './data/shlokas/ch09.json',
+  './data/shlokas/ch10.json',
+  './data/shlokas/ch11.json',
+  './data/shlokas/ch12.json',
+  './data/shlokas/ch13.json',
+  './data/shlokas/ch14.json',
+  './data/shlokas/ch15.json',
+  './data/shlokas/ch16.json',
+  './data/shlokas/ch17.json',
+  './data/shlokas/ch18.json'
 ];
 
 // Install the new service worker
