@@ -1671,6 +1671,7 @@ function openStatusStudio(){
  const canvas=el('canvas',{class:'status-canvas-preview',width:'540',height:'960'});canvas.setAttribute('aria-label','Live preview of Gita status image');box.append(canvas);
  const v=verses[currentVerse];function draw(){
  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+  ctx.clearRect(0,0,w,h);ctx.setTransform(1,0,0,1,0,0);
  const palettes={classic:['#17274a','#080f22'],nature:['#123b39','#081d27']};
  const colors=palettes[theme.value]||palettes.classic;
  const grad=ctx.createLinearGradient(0,0,w,h);grad.addColorStop(0,colors[0]);grad.addColorStop(1,colors[1]);ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
@@ -1679,22 +1680,25 @@ function openStatusStudio(){
  ctx.strokeStyle='#e8c777';ctx.lineWidth=2;ctx.strokeRect(28,28,w-56,h-56);ctx.strokeStyle='#e8c77755';ctx.lineWidth=1;ctx.strokeRect(39,39,w-78,h-78);
  ctx.textAlign='center';ctx.fillStyle='#e8c777';ctx.font='bold 19px Georgia';ctx.fillText('GITA MOMENTS',w/2,82);
   if(theme.value==='nature'){
-   // Sacred Serenity: softly painted sunrise, distant green mountains and a calm reflecting lake.
+   // Sacred Serenity: Krishna–Arjuna at sunrise, with lotus lake and gold ornamentation.
    ctx.save();
-   const sky=ctx.createLinearGradient(0,82,0,365);sky.addColorStop(0,'#dce9dc');sky.addColorStop(.42,'#f1dca8');sky.addColorStop(.72,'#c8b978');sky.addColorStop(1,'#7f9c78');ctx.fillStyle=sky;ctx.fillRect(48,82,444,282);
-   const glow=ctx.createRadialGradient(270,205,8,270,205,125);glow.addColorStop(0,'rgba(255,246,196,.95)');glow.addColorStop(.35,'rgba(248,217,137,.58)');glow.addColorStop(1,'rgba(248,217,137,0)');ctx.fillStyle=glow;ctx.beginPath();ctx.arc(270,205,125,0,Math.PI*2);ctx.fill();
-   ctx.save();ctx.shadowColor='#fff1b8';ctx.shadowBlur=20;ctx.fillStyle='#fff0ac';ctx.beginPath();ctx.arc(270,205,34,0,Math.PI*2);ctx.fill();ctx.restore();
-   ctx.fillStyle='#9db08a';ctx.beginPath();ctx.moveTo(48,292);ctx.lineTo(48,248);ctx.quadraticCurveTo(118,190,176,246);ctx.quadraticCurveTo(235,174,302,238);ctx.quadraticCurveTo(394,158,492,248);ctx.lineTo(492,318);ctx.closePath();ctx.fill();
-   ctx.fillStyle='#718d72';ctx.beginPath();ctx.moveTo(48,306);ctx.quadraticCurveTo(112,226,190,286);ctx.quadraticCurveTo(278,210,356,280);ctx.quadraticCurveTo(422,214,492,286);ctx.lineTo(492,330);ctx.closePath();ctx.fill();
-   ctx.fillStyle='#476b5a';ctx.beginPath();ctx.moveTo(48,320);ctx.quadraticCurveTo(158,250,252,316);ctx.quadraticCurveTo(358,238,492,316);ctx.lineTo(492,354);ctx.lineTo(48,354);ctx.closePath();ctx.fill();
-   const lake=ctx.createLinearGradient(48,330,48,430);lake.addColorStop(0,'#779d84');lake.addColorStop(.55,'#416f68');lake.addColorStop(1,'#1f4a4b');ctx.fillStyle=lake;ctx.fillRect(48,330,444,90);
-   ctx.fillStyle='#eed99055';ctx.beginPath();ctx.moveTo(238,332);ctx.quadraticCurveTo(270,355,302,332);ctx.lineTo(286,420);ctx.quadraticCurveTo(270,401,254,420);ctx.closePath();ctx.fill();
-   ctx.strokeStyle='#e5c77788';ctx.lineWidth=2;for(let i=0;i<7;i++){const y=344+i*10,spread=170-i*10;ctx.beginPath();ctx.moveTo(270-spread/2,y);ctx.quadraticCurveTo(270,y+(i%2?5:-4),270+spread/2,y);ctx.stroke()}
-   ctx.fillStyle='#183d35';ctx.beginPath();ctx.moveTo(48,365);ctx.quadraticCurveTo(86,320,126,362);ctx.quadraticCurveTo(156,330,194,370);ctx.lineTo(194,420);ctx.lineTo(48,420);ctx.closePath();ctx.fill();
-   ctx.fillStyle='#234f40';ctx.beginPath();ctx.moveTo(348,370);ctx.quadraticCurveTo(392,326,430,364);ctx.quadraticCurveTo(462,336,492,364);ctx.lineTo(492,420);ctx.lineTo(348,420);ctx.closePath();ctx.fill();
-   ctx.strokeStyle='#d0aa62';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(116,376);ctx.quadraticCurveTo(112,330,123,290);ctx.moveTo(121,308);ctx.quadraticCurveTo(98,292,88,270);ctx.moveTo(123,319);ctx.quadraticCurveTo(148,298,158,276);ctx.stroke();
-   ctx.fillStyle='#79a98b';[[91,260,22],[115,248,26],[145,260,24],[126,225,28],[162,278,18],[78,282,17]].forEach(([x,y,r])=>{ctx.beginPath();ctx.ellipse(x,y,r,r*.72,-.45,0,Math.PI*2);ctx.fill()});
-   ctx.strokeStyle='#d8bf7d66';ctx.lineWidth=1;for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(190+i*32,403);ctx.quadraticCurveTo(208+i*32,386,226+i*32,403);ctx.stroke()}
+   const sky=ctx.createLinearGradient(0,82,0,365);sky.addColorStop(0,'#7ca7ad');sky.addColorStop(.32,'#d8b07b');sky.addColorStop(.68,'#f3d5a2');sky.addColorStop(1,'#8ba29a');ctx.fillStyle=sky;ctx.fillRect(48,82,444,282);
+   const glow=ctx.createRadialGradient(270,190,8,270,190,118);glow.addColorStop(0,'rgba(255,247,190,.95)');glow.addColorStop(.38,'rgba(245,207,139,.48)');glow.addColorStop(1,'rgba(245,207,139,0)');ctx.fillStyle=glow;ctx.beginPath();ctx.arc(270,190,118,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#fff0ae';ctx.beginPath();ctx.arc(270,190,30,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#637d72';ctx.beginPath();ctx.moveTo(48,272);ctx.lineTo(48,230);ctx.quadraticCurveTo(116,178,178,238);ctx.quadraticCurveTo(232,184,292,238);ctx.quadraticCurveTo(375,168,492,232);ctx.lineTo(492,330);ctx.lineTo(48,330);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#3f6658';ctx.beginPath();ctx.moveTo(48,312);ctx.quadraticCurveTo(138,242,220,310);ctx.quadraticCurveTo(340,224,492,306);ctx.lineTo(492,352);ctx.lineTo(48,352);ctx.closePath();ctx.fill();
+   const lake=ctx.createLinearGradient(48,330,48,420);lake.addColorStop(0,'#9bb4a5');lake.addColorStop(.55,'#6f988c');lake.addColorStop(1,'#315c5a');ctx.fillStyle=lake;ctx.fillRect(48,330,444,90);
+   ctx.strokeStyle='#f1d38a99';ctx.lineWidth=2;for(let i=0;i<6;i++){const y=346+i*11;ctx.beginPath();ctx.moveTo(160-i*8,y);ctx.quadraticCurveTo(270,y+(i%2?5:-5),380+i*8,y);ctx.stroke()}
+   // Pink lotus bank
+   ctx.fillStyle='#254d43';ctx.beginPath();ctx.moveTo(48,370);ctx.quadraticCurveTo(100,338,150,374);ctx.quadraticCurveTo(190,344,232,372);ctx.lineTo(232,420);ctx.lineTo(48,420);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#31594d';ctx.beginPath();ctx.moveTo(318,372);ctx.quadraticCurveTo(362,342,404,370);ctx.quadraticCurveTo(454,332,492,370);ctx.lineTo(492,420);ctx.lineTo(318,420);ctx.closePath();ctx.fill();
+   [[78,383],[112,399],[152,386],[366,388],[404,402],[455,382],[474,399]].forEach(([x,y])=>{ctx.fillStyle='#44705a';ctx.beginPath();ctx.ellipse(x,y,12,5,.3,0,Math.PI*2);ctx.fill();ctx.fillStyle='#dba7b2';ctx.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3;ctx.ellipse(x+Math.cos(a)*7,y+Math.sin(a)*3,7,4,a,0,Math.PI*2)}ctx.fill();ctx.fillStyle='#f5cbd2';ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill()});
+   // Chariot, Krishna and Arjuna silhouettes
+   ctx.fillStyle='#d6b15f';ctx.beginPath();ctx.moveTo(202,358);ctx.lineTo(348,358);ctx.lineTo(326,391);ctx.lineTo(218,391);ctx.closePath();ctx.fill();ctx.strokeStyle='#6a4a2d';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(218,391);ctx.lineTo(350,391);ctx.stroke();ctx.fillStyle='#72512f';ctx.beginPath();ctx.arc(232,397,12,0,Math.PI*2);ctx.arc(338,397,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#dce3cf';ctx.beginPath();ctx.arc(232,397,6,0,Math.PI*2);ctx.arc(338,397,6,0,Math.PI*2);ctx.fill();
+   // Krishna: blue profile, crown, peacock feather, flute
+   ctx.save();ctx.translate(294,270);ctx.fillStyle='#1d5f70';ctx.beginPath();ctx.ellipse(0,28,23,45,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d8a75b';ctx.beginPath();ctx.moveTo(-20,12);ctx.quadraticCurveTo(0,-13,20,12);ctx.lineTo(14,24);ctx.lineTo(-14,24);ctx.closePath();ctx.fill();ctx.fillStyle='#e5b98d';ctx.beginPath();ctx.arc(0,-1,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#163d49';ctx.beginPath();ctx.moveTo(-12,-12);ctx.quadraticCurveTo(0,-28,12,-12);ctx.lineTo(8,-3);ctx.lineTo(-8,-3);ctx.closePath();ctx.fill();ctx.fillStyle='#4a8a63';ctx.beginPath();ctx.ellipse(13,-19,5,10,.6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#1f3d4a';ctx.beginPath();ctx.ellipse(14,-19,3,7,.6,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#dcb15f';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-38,43);ctx.lineTo(38,43);ctx.stroke();ctx.restore();
+   // Arjuna: bronze profile, bow and garment
+   ctx.save();ctx.translate(224,292);ctx.fillStyle='#9a5d3f';ctx.beginPath();ctx.ellipse(0,22,19,38,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d4a06a';ctx.beginPath();ctx.arc(0,-4,11,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d8b85f';ctx.beginPath();ctx.moveTo(-18,8);ctx.lineTo(18,8);ctx.lineTo(14,22);ctx.lineTo(-14,22);ctx.closePath();ctx.fill();ctx.strokeStyle='#bd8c45';ctx.lineWidth=4;ctx.beginPath();ctx.arc(-7,18,42,-Math.PI/2,Math.PI/2);ctx.stroke();ctx.strokeStyle='#dfc27a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-7,-24);ctx.lineTo(-7,60);ctx.stroke();ctx.restore();
    ctx.restore();
  }else{
    // Classic gold lotus mandala, with layered petals and a glowing Om symbol.
@@ -1712,7 +1716,7 @@ function openStatusStudio(){
  ctx.fillStyle='#c3c8d5';ctx.font='14px Georgia';ctx.fillText('Pause • Reflect • Move forward',w/2,855);
  const sig=name.value.trim();if(sig){ctx.fillStyle='#f8e7b3';ctx.font='16px Georgia';ctx.fillText(`With care, ${sig}`.slice(0,55),w/2,900)}
  }
- theme.onchange=draw;name.oninput=draw;draw();const download=el('button',{class:'btn primary'},'Download PNG');download.onclick=()=>{draw();const a=el('a');a.download='gita-moments-status.png';a.href=canvas.toDataURL('image/png');a.click()};box.append(download);modal(box)
+ theme.addEventListener('change',()=>draw());name.oninput=draw;draw();const download=el('button',{class:'btn primary'},'Download PNG');download.onclick=()=>{draw();const a=el('a');a.download='gita-moments-status.png';a.href=canvas.toDataURL('image/png');a.click()};box.append(download);modal(box)
 }
 function wrapCanvas(ctx,text,x,y,maxWidth,lineHeight){const words=String(text).split(/\s+/);let line='',yy=y;for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,yy);line=word;yy+=lineHeight}else line=test}if(line)ctx.fillText(line,x,yy)}
 function saveOfflinePack(){const pack={savedAt:new Date().toISOString(),verses,moments,chapters,chapterSummaries};put('gita-offline-pack',pack);$('offlinePackStatus').textContent=`Saved ${verses.length} wisdom cards and ${moments.length} Gita Moments on this device.`;toast('Offline wisdom pack saved')}
