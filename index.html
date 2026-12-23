@@ -1681,7 +1681,7 @@ function openStatusStudio(){
  ctx.textAlign='center';ctx.fillStyle='#e8c777';ctx.font='bold 19px Georgia';ctx.fillText('GITA MOMENTS',w/2,82);
   if(theme.value==='nature'){
    // Sacred Serenity exact uploaded asset, preserving source proportions with cover fit.
-   if(!window.__sacredSerenityImage){window.__sacredSerenityImage=new Image();window.__sacredSerenityImage.crossOrigin='anonymous';window.__sacredSerenityImage.src='./assets/sacred-serenity.png'}
+   if(!window.__sacredSerenityImage){window.__sacredSerenityImage=new Image();window.__sacredSerenityImage.crossOrigin='anonymous';window.__sacredSerenityImage.onload=()=>{if(theme.value==='nature')draw()};window.__sacredSerenityImage.src='./assets/sacred-serenity.png'}
    const sacred=window.__sacredSerenityImage;
    if(sacred.complete&&sacred.naturalWidth){
     const scale=Math.max(w/sacred.naturalWidth,h/sacred.naturalHeight),dw=sacred.naturalWidth*scale,dh=sacred.naturalHeight*scale,dx=(w-dw)/2,dy=(h-dh)/2;
